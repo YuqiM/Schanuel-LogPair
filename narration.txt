@@ -1,0 +1,16 @@
+Two arrows almost coincide. How many independent directions do they represent?
+Our arrows record how many factors of two and three make an integer.
+Twelve contains two twos and one three. Eighteen reverses the counts.
+Taking logarithms turns multiplication into addition. Those arrows now describe linear combinations.
+Try a new pair. Start with three, then multiply by six.
+Continue multiplying by six. At each step keep the last two numbers.
+The exponent arrows get longer and closer in angle.
+But the signed area of their parallelogram stays at minus one.
+So we can recover both original logarithms using integer coefficients.
+Every pair in this sequence is linearly independent over the rationals.
+Does that also rule out every polynomial relation between the logarithms?
+Here is where Schanuel's conjecture would enter the argument.
+The two exponentials are integers. They contribute no new transcendence.
+The conjectured lower bound would therefore have to come from the logarithms themselves.
+Compare with four and eight. Their exponent arrows point along the same line.
+The lab checks the exact arithmetic. The stronger conclusion depends on the full theorem.

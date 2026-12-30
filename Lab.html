@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two logs almost in step • Lab</title>
+<style>
+body{background:#faf8f1;color:#102741;font:18px/1.5 system-ui;margin:5vh auto;width:min(92%,960px)}
+h1{font: bold clamp(32px,5vw,51px)/1.1 Georgia;margin:.4em 0}
+small{font:bold 14px system-ui;color:#00716a;letter-spacing:.05em}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:center}
+canvas{width:100%;height:auto}
+section,figure{border-radius:14px;background:white;margin:0;padding:20px;box-shadow:0 4px 16px #1529440c}
+label,select,input{display:block;margin:10px 0;width:100%;accent-color:#075d91;font:inherit}
+input{margin:10px 0 25px}
+output{overflow-wrap:anywhere;font-weight:bold;display:block;color:#085a92}
+#answer{color:#b34022}
+pre{overflow-x:auto;font:15px/1.4 monospace}
+footer{padding-top:24px;font-size:15px}
+a{color:#075d91}
+@media(max-width:710px){main{grid-template-columns:100%}body{font-size:16px}figure{padding:6px}}
+</style>
+<small>JSP-000021 &nbsp; / &nbsp; INTERACTIVE EXPOSITION</small>
+<h1>Two logs almost in step</h1>
+<p>Every step multiplies the integer by six. The blue and orange arrows record consecutive prime exponents. Compare their exact determinant to a noisy reconstruction of log 2. This tests linear identities and sensitivity only.</p>
+<main><section><label id="order" for="n"></label><input id="n" type="range" min="0" max="200" value="5"><label id="power" for="e"></label><input id="e" type="range" min="2" max="10" value="5"><div aria-live="polite"><output id="metrics"></output><output id="answer"></output></div></section>
+<figure><canvas width="1120" height="710" aria-label="Exponent vectors"></canvas></figure></main>
+<pre id="table"></pre>
+<footer><a href="Essay.pdf">Read the derivation</a> · Yuqi Meng project · AI-assisted · v1.0.0</footer>
+<script id="math">
+function decode(k,d){
+ const K=BigInt(k),a=K,b=K+1n,c=K+2n;
+ const U=k*Math.log(2)+(k+1)*Math.log(3),V=U+Math.log(6);
+ const x=(k+1)*(V+d)-(k+2)*U, y=(k+1)*U-k*(V+d);
+ return {det:a*c-b*b,x,y,angle:Math.atan2(1,2*(k+1)**2)*180/Math.PI}
+}
+</script>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d'),blue='#085a92',red='#b34022',grid='#c6cfd7';
+ctx.scale(2,2);
+const read=id=>document.getElementById(id).value,show=(id,s)=>document.getElementById(id).textContent=s;
+function segment(a,b,col,w=2){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+function label(x,y,t){ctx.fillStyle='#152944';ctx.font='19px system-ui';ctx.fillText(t,x,y)}
+function render(){
+ctx.clearRect(0,0,560,355);
+const k=+read("n"),p=+read("e"),d=10**(-p),a=decode(k,d),scale=216/(k+2);
+show("order","Starting index k = "+k);
+show("power","Increase second reading by 10^−"+p);
+show("metrics","Determinant = "+a.det+" · angle ≈ "+a.angle.toPrecision(4)+"°");
+show("answer","Recovered log 2 ≈ "+a.x.toFixed(9));
+const pos=(x,y)=>[114+scale*x,280-scale*y];
+segment([114,280],[411,280],grid);segment([114,280],[114,20],grid);
+segment(pos(0,0),pos(k+1,k+2),red,6);segment(pos(0,0),pos(k,k+1),blue,3);
+label(112,32,"Power of 3");label(296,309,"Power of 2");
+show("table","Prime exponents  ("+k+","+(k+1)+") and ("+(k+1)+","+(k+2)+")\nPredicted change in log 2 = "+((k+1)*d).toPrecision(6)+"\nObserved change in log 2  = "+(a.x-Math.log(2)).toPrecision(6)+"\nRecovered log 3 = "+a.y.toFixed(9)+"\nFinite precision affects the displayed changes.");
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));
+render();
+</script></html>

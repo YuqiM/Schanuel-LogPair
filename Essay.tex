@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz}
+\usepackage[margin=0.98in,top=1in,bottom=1in,headheight=16pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,urlcolor=accent]{hyperref}
+\definecolor{accent}{HTML}{994626}
+\definecolor{ink}{HTML}{152944}
+\definecolor{rust}{HTML}{B34425}
+\color{ink}\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\linespread{1.075}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries SCHANUEL CONJECTURE}
+\fancyhead[R]{\sffamily\small JSP-000021\quad / \quad EXPOSITION}
+\fancyfoot[L]{\sffamily\small Yuqi Meng project \quad / \quad AI-assisted \quad / \quad v1.0.0}
+\fancyfoot[R]{\sffamily\small\thepage\enspace / \enspace 5}
+\newcommand{\stage}[2]{\clearpage{\color{accent}\sffamily\small\bfseries #1}\par\vspace{2pt}{\huge\bfseries #2}\par\medskip}
+\newcommand{\minor}[1]{\par\medskip{\sffamily\color{accent}\large\bfseries #1}\par}
+\newcommand{\boxx}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{12pt}\colorbox{accent!8}{\parbox{\dimexpr\linewidth-24pt\relax}{#1}}\endgroup\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdftitle={Two logs almost in step},pdfauthor={Yuqi Meng project with ChatGPT}}
+\begin{document}
+{\color{accent}\sffamily\small\bfseries A MATHEMATICAL EXPERIMENT \quad / \quad 01}\par
+{\fontsize{24}{28}\selectfont\bfseries Two logs almost in step}\par\medskip
+
+Start with three. Multiply by six. Keep going. Circle two neighbouring numbers and take their natural logarithms.
+\[
+ 3,\quad 18,\quad 108,\quad 648,\quad 3888,\quad \ldots
+\]
+As you walk along the list, the ratio of the two logs tends to one. The two integers have almost the same prime factors in almost the same proportions. How much independent information can the logs possibly carry?
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\foreach \x/\k in {0/0,4.7/2,9.4/12}{
+\begin{scope}[shift={(\x,0)}]
+\pgfmathsetmacro{\h}{3/(\k+2)}
+\draw[ink!35,->] (-.2,0)--(3.3,0);
+\draw[ink!35,->] (0,-.15)--(0,3.4);
+\draw[very thick,accent,->] (0,0)--({\k*\h},{(\k+1)*\h});
+\draw[thick,rust,->] (0,0)--({(\k+1)*\h},{(\k+2)*\h});
+\node at (1.45,-.53){$k=\k$};
+\end{scope}}
+\end{tikzpicture}
+
+{\small Prime-exponent vectors. Each panel rescales both axes equally to fit.}
+\end{center}
+\boxx{\textbf{Try to separate the arrows.} The angle shrinks towards zero, yet in the original coordinates the signed area of their parallelogram is always $-1$. That single integer gives an exact decoding rule.}
+
+\minor{What the arrows mean}
+Every number in the list is $N_k=3\cdot6^k=2^k3^{k+1}$, starting at $k=0$. Record a product $2^a3^b$ by the vector $(a,b)$. Multiplication adds vectors. Writing $x=\log 2$ and $y=\log 3$, the logarithm is the linear form $ax+by$.
+
+There are two different questions here. Could the two readings satisfy a rational linear equation? Could they satisfy a polynomial equation involving their powers and products? The same arrows give a useful starting point for both.
+
+\stage{02 \quad / \quad A DECODER}{What a determinant buys}
+Write $U=\log N_k$ and $V=\log N_{k+1}$. The measurement matrix has integer entries:
+\[
+ \binom{U}{V}=\begin{pmatrix}k&k+1\\k+1&k+2\end{pmatrix}\binom{x}{y},
+ \qquad k(k+2)-(k+1)^2=-1.
+\]
+Solving gives an inverse with integer coefficients as well:
+\[
+ x=(k+1)V-(k+2)U,\qquad y=(k+1)U-kV.
+\]
+At $k=1$ this says $108^2/18^3=2$ and $18^2/108=3$. These are small exact checks that you can do without evaluating a logarithm.
+
+\minor{A proof for linear equations}
+Suppose $aU+bV=0$ for rational $a,b$. Clear denominators and use the same letters for the resulting integers. Exponentiating gives
+\[
+ 2^{ak+b(k+1)}3^{a(k+1)+b(k+2)}=1.
+\]
+Unique prime factorization, moving negative powers to the other side, makes both exponents zero. The determinant calculation now forces $a=b=0$. So every adjacent pair of logs is linearly independent over $\Q$. No transcendence theorem is required.
+
+\minor{An experiment that can go wrong}
+Hold $U$ fixed and increase $V$ by $d$. The recovered $x$ shifts by $(k+1)d$, the recovered $y$ by $-kd$. Although the matrix is exactly invertible, its inverse magnifies some small errors considerably. The shrinking angle obeys
+\[
+ |\sin\theta|=\frac{1}{\sqrt{k^2+(k+1)^2}\sqrt{(k+1)^2+(k+2)^2}}.
+\]
+\boxx{A near relation in a numerical experiment can coexist with a perfect integer inverse. Use the sliders in Lab.html to choose a pair and perturb its second reading.}
+
+\stage{03 \quad / \quad A STRONGER QUESTION}{What the determinant cannot buy}
+Two numbers are algebraically independent over $\Q$ if no nonzero polynomial with rational coefficients vanishes on them. Linear independence alone does not suffice. For example, $1$ and $\sqrt2$ are rationally linearly independent but the polynomial $Y^2-2$ vanishes on the pair.
+
+Schanuel's conjecture says that for rationally linearly independent complex $z_1,\ldots,z_m$,
+\[
+ \operatorname{trdeg}_{\Q}\Q(z_1,\ldots,z_m,e^{z_1},\ldots,e^{z_m})\ge m.
+\]
+Transcendence degree counts how many algebraically independent quantities the field can contain.
+
+\minor{Apply it once}
+The previous page proves that $U,V$ satisfy the premise. Their exponentials are the two positive integers we started with, so adjoining those exponentials changes nothing. Schanuel's assertion would give
+\[
+ 2\le\operatorname{trdeg}_{\Q}\Q(U,V)\le2.
+\]
+Two generators can achieve degree two only if they are algebraically independent. Thus, conditionally, even polynomial relations are excluded.
+
+\minor{Every trial asks the same hard question}
+Because the inverse map has rational coefficients, $\Q(U,V)=\Q(x,y)$. More concretely a polynomial in $U,V$ becomes a polynomial in $x,y$ by substitution. An invertible linear change cannot turn a nonzero polynomial into the zero polynomial, since the inverse substitution would recover it.
+
+\boxx{A million successful adjacent-pair experiments would still concern a single field. The experiments do not give a million independent tests of Schanuel's conjecture.}
+
+\stage{04 \quad / \quad GROW THE ARRAY}{A rank formula for any list}
+Take positive rational numbers $q_1,\ldots,q_m$. Put in row $j$ the exponents of all primes in $q_j$, allowing negative integers for denominators. Call the resulting finite matrix $A$ and its rational rank $r$. Use real logarithms throughout.
+
+\textbf{Unconditional.} The rational linear rank of the logs is $r$. Indeed each rational dependency among the rows gives one among the logs. Conversely clear denominators in a log relation and exponentiate. Unique factorization returns exactly the corresponding dependency among rows.
+
+\textbf{Conditional on Schanuel.} The field of all the logs has transcendence degree $r$. Select $r$ independent rows. All remaining logs are rational linear combinations of the selected ones, giving the upper bound. Their exponentials are rational, so Schanuel supplies the lower bound. This includes the zero-rank case by direct inspection.
+
+\minor{Spot the redundant observation}
+For $12,18,216$ the exponent matrix and relation are
+\[
+ A=\begin{pmatrix}2&1\\1&2\\3&3\end{pmatrix},\qquad
+ \log 216=\log12+\log18.
+\]
+The first two rows have determinant three, and the third is their sum. Even with an additional observation, the rank is two. In contrast, $4$ and $8$ involve only one prime and satisfy $3\log4=2\log8$.
+
+\boxx{Why specify real logs? A complex logarithm can change by a multiple of $2\pi i$. Exponentiating forgets such turns. The real positive-rational model avoids this ambiguity but does not settle the general complex assertion.}
+
+\stage{05 \quad / \quad READ THE CLAIM}{From rows to derivations}
+OpenAI's December 2026 manuscript develops a much more difficult rank comparison. One way to read the outline in Section 1.2 is to watch what happens to the exact linear relations from our example when the endpoints $e^{z_j}$ move.
+
+A field derivation $D$ is additive and satisfies the product rule. It need not respect the analytic exponential. With $y_j=e^{z_j}$, consider the discrepancy
+\[
+ Dz_j-\frac{Dy_j}{y_j}.
+\]
+The product rule gives $D(uv)/(uv)=Du/u+Dv/v$ for nonzero $u,v$. The discrepancy therefore adds under addition of arguments. When the endpoint is rational its derivative vanishes. Our examples occupy precisely that simpler corner.
+
+The manuscript argues from a minimal failure of a differential rank bound, adjoining $2\pi i$. Minimality restricts which integral directions can occur in the resulting proper subspace. The proposed mechanism obtains a forbidden direction from residues of logarithmic differentials. The underlying reason an integer can appear is visible in $y=t^m u(t)$ with $u(0)\ne0$: the coefficient of $dt/t$ in $dy/y$ is $m$. Establishing that the required residue exists and lies in the correct space is deep work in the cited argument.
+
+\minor{Scope of the checks}
+MathDB displays a Lean-verified alternative deduction by Kai Cheung. We keep the transcendence assertions conditional in this lesson. Our \texttt{Lesson.lean} checks the determinant, inverse coefficients, rational nullspace calculation, angle algebra and perturbation formula. It does not formalize Schanuel's assertion.
+
+\minor{Sources and authorship}
+\small
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Schanuels-conjecture-December-11-2026}{\emph{Schanuel's conjecture}} (December 2026), Theorem 1.5 and Sections 1.2 and 3. See also Kai Cheung's alternative deduction posted on MathDB, which credits the upstream arithmetic and geometric results. For background on transcendence see A. Baker, \emph{Transcendental Number Theory} (1975).
+
+\href{https://mathdb.com/p/v255a0de5019}{MathDB problem and community submissions} \enspace $\cdot$ \enspace
+\href{https://github.com/YuqiM/Schanuel-LogPair/releases/tag/v1.0.0}{Fixed edition, film, lab and Lean source}
+
+Yuqi Meng initiated and directed this exposition project and publishes it under YuqiM. ChatGPT generated the mathematical exposition, examples, code, diagrams and film with synthetic narration. The checks concern this lesson only. No independent verification of the cited full proof, peer review or prize decision is implied. This entry seeks Exposition credit only.
+\end{document}

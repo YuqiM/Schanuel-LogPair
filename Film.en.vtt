@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Two arrows almost coincide. How many independent directions do they represent?
+
+00:00:07.000 --> 00:00:14.000
+Our arrows record how many factors of two and three make an integer.
+
+00:00:14.000 --> 00:00:21.000
+Twelve contains two twos and one three. Eighteen reverses the counts.
+
+00:00:21.000 --> 00:00:28.000
+Taking logarithms turns multiplication into addition. Those arrows now describe linear combinations.
+
+00:00:28.000 --> 00:00:35.000
+Try a new pair. Start with three, then multiply by six.
+
+00:00:35.000 --> 00:00:42.000
+Continue multiplying by six. At each step keep the last two numbers.
+
+00:00:42.000 --> 00:00:49.000
+The exponent arrows get longer and closer in angle.
+
+00:00:49.000 --> 00:00:56.000
+But the signed area of their parallelogram stays at minus one.
+
+00:00:56.000 --> 00:01:03.000
+So we can recover both original logarithms using integer coefficients.
+
+00:01:03.000 --> 00:01:10.000
+Every pair in this sequence is linearly independent over the rationals.
+
+00:01:10.000 --> 00:01:17.000
+Does that also rule out every polynomial relation between the logarithms?
+
+00:01:17.000 --> 00:01:24.000
+Here is where Schanuel's conjecture would enter the argument.
+
+00:01:24.000 --> 00:01:31.000
+The two exponentials are integers. They contribute no new transcendence.
+
+00:01:31.000 --> 00:01:38.000
+The conjectured lower bound would therefore have to come from the logarithms themselves.
+
+00:01:38.000 --> 00:01:45.000
+Compare with four and eight. Their exponent arrows point along the same line.
+
+00:01:45.000 --> 00:01:52.000
+The lab checks the exact arithmetic. The stronger conclusion depends on the full theorem.
+
